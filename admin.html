@@ -95,8 +95,10 @@ dialog::backdrop{background:rgba(3,6,18,.65);backdrop-filter:blur(3px)}
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="finger.js"></script>
 <script>
-const sb=supabase.createClient("https://ydtymoiodzvcxtdolsrq.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkdHltb2lvZHp2Y3h0ZG9sc3JxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNTU1MzIsImV4cCI6MjExMDgzMTUzMn0.mAzHbbDkBE8TCyOmzkvNdrSYY6rn0ktA5LCEvNH5jRM");
+const SB_URL="https://ydtymoiodzvcxtdolsrq.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkdHltb2lvZHp2Y3h0ZG9sc3JxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyNTU1MzIsImV4cCI6MjExMDgzMTUzMn0.mAzHbbDkBE8TCyOmzkvNdrSYY6rn0ktA5LCEvNH5jRM";
+const sb=supabase.createClient(SB_URL,SB_KEY),finger=Finger({url:SB_URL,key:SB_KEY,sb,app:"thaidocs",lang:()=>"en"});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TYPES={r90:"90-day report",visa:"Visa",passport:"Passport",license:"Driving license",permit:"Work permit",other:"Other"};
@@ -108,7 +110,8 @@ function showLogin(msg){
  $("#app").innerHTML=`<form class="login" id="lf"><h1>Admin login</h1><p class="mute">Sign in with your admin account.</p>
  <label for="u">Email</label><input type="text" id="u" inputmode="email" autocomplete="username" required>
  <label for="p">Password</label><input type="password" id="p" autocomplete="current-password" required>
- <p class="err" id="er" role="alert">${esc(msg||"")}</p><button class="btn pri full" type="submit">Log in</button></form>`;
+ <p class="err" id="er" role="alert">${esc(msg||"")}</p><button class="btn pri full" type="submit">Log in</button><button class="btn full" id="fb" type="button" style="display:none;margin-top:10px"></button></form>`;
+ finger.button($("#fb"),m=>{if(m)$("#er").textContent=m;else gate()});
  $("#lf").onsubmit=async e=>{e.preventDefault();$("#er").textContent="";
   const r=await sb.auth.signInWithPassword({email:$("#u").value.trim(),password:$("#p").value});
   if(r.error){$("#er").textContent=r.error.message;return}
@@ -118,9 +121,8 @@ async function gate(){
  const{data}=await sb.auth.getSession();if(!data.session)return showLogin();
  const a=await sb.from("admins").select("user_id").eq("user_id",data.session.user.id).maybeSingle();
  if(!a.data){await sb.auth.signOut();return showLogin("This account is not an admin.")}
- const lv=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
- if(!lv.data||lv.data.currentLevel!=="aal2")return showMfa();
- showDash();
+ if(!await finger.strong())return showMfa();
+ await showDash();finger.offer();
 }
 async function showMfa(){
  const fl=await sb.auth.mfa.listFactors();
@@ -139,7 +141,7 @@ async function showMfa(){
   const c=await sb.auth.mfa.challenge({factorId:fid});if(c.error){$("#er").textContent=c.error.message;return}
   const v=await sb.auth.mfa.verify({factorId:fid,challengeId:c.data.id,code:$("#mc").value.trim()});
   if(v.error){$("#er").textContent="Wrong code. Try again.";return}
-  showDash()};
+  await showDash();finger.offer()};
 }
 async function rp(n,a){const r=await sb.rpc(n,a);if(r.error){const m=$("#qm");if(m)m.textContent=r.error.message;else toast(r.error.message);return false}return true}
 let idleAt=Date.now();["pointerdown","keydown","scroll"].forEach(e=>addEventListener(e,()=>{idleAt=Date.now()},{passive:true}));
