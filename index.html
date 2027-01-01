@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thai Docs Tracker · စာရွက်စာတမ်း သတိပေး</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap">
 <style>
+@font-face{font-family:"Questrial Sagar";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/QuestrialSagar-Regular.woff2") format("woff2")}
 :root{--bg:#070b1a;--bg2:#0e1532;--card:rgba(20,29,62,.72);--line:rgba(125,145,255,.2);--ink:#e9edff;--mute:#8f99c9;--brand:#6ea8ff;--brand2:#9b6bff;--on:#06102a;--ok:#2de2a0;--soon:#ffc14d;--late:#ff6b81;--okbg:rgba(45,226,160,.13);--soonbg:rgba(255,193,77,.14);--latebg:rgba(255,107,129,.15);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root{--bg:#eef1fb;--bg2:#fff;--card:rgba(255,255,255,.86);--line:#d5dcf4;--ink:#121a3b;--mute:#58628f;--brand:#3358e8;--brand2:#7a4de8;--on:#fff;--ok:#0e9d6b;--soon:#bf7800;--late:#d4314d;--okbg:#dff5ec;--soonbg:#fcefd2;--latebg:#fde0e5}}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box}
-body{margin:0;min-height:100%;color:var(--ink);font:16px/1.6 "Space Grotesk","Noto Sans Myanmar",system-ui,sans-serif;background:radial-gradient(800px 480px at 90% -8%,rgba(155,107,255,.24),transparent 60%),radial-gradient(700px 500px at -10% 8%,rgba(110,168,255,.2),transparent 60%),var(--bg);background-attachment:fixed}
+body{margin:0;min-height:100%;color:var(--ink);font:16px/1.6 "Questrial Sagar","Noto Sans Myanmar",system-ui,sans-serif;background:radial-gradient(800px 480px at 90% -8%,rgba(155,107,255,.24),transparent 60%),radial-gradient(700px 500px at -10% 8%,rgba(110,168,255,.2),transparent 60%),var(--bg);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
-body.my{font-family:"Noto Sans Myanmar","Space Grotesk",system-ui,sans-serif;line-height:1.9}
+body.my{font-family:"Questrial Sagar","Noto Sans Myanmar",system-ui,sans-serif;line-height:1.9}
 main{position:relative;max-width:640px;margin:0 auto;padding:16px 16px 100px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
 h1{font-size:1.4rem;margin:0;line-height:1.25;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mute);font-size:.88rem;margin:2px 0 0}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mono{font-family:"Questrial Sagar",sans-serif;font-variant-numeric:tabular-nums}
 button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);backdrop-filter:blur(8px)}
@@ -31,12 +32,12 @@ button,select,input,textarea{font:inherit;color:inherit}
 .g-bg{stroke:var(--line)}
 .g-fg{filter:drop-shadow(0 0 6px currentColor)}
 .g-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.g-num b{font:700 2rem/1 "JetBrains Mono",monospace}
+.g-num b{font:700 2rem/1 "Questrial Sagar",sans-serif}
 .g-num span{font-size:.72rem;color:var(--mute);max-width:80px;line-height:1.3}
 .g-info{min-width:0}.g-info h2{margin:2px 0;font-size:1.15rem}.g-k{margin:0;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}.g-d{margin:0;color:var(--mute)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;backdrop-filter:blur(8px)}
-.tile b{display:block;font:700 1.6rem/1.1 "JetBrains Mono",monospace}.tile span{font-size:.78rem;color:var(--mute)}
+.tile b{display:block;font:700 1.6rem/1.1 "Questrial Sagar",sans-serif}.tile span{font-size:.78rem;color:var(--mute)}
 .tile.ok b{color:var(--ok)}.tile.soon b{color:var(--soon)}.tile.late b{color:var(--late)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;margin:0 -16px}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px;white-space:nowrap}
@@ -46,7 +47,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .item.soon::before{background:var(--soon);box-shadow:0 0 14px var(--soon)}.item.late::before{background:var(--late);box-shadow:0 0 14px var(--late)}
 .item h3{margin:0;font-size:1.02rem}.meta{color:var(--mute);font-size:.86rem;grid-column:1}
 .days{grid-column:2;grid-row:1/3;text-align:right;align-self:center;line-height:1.1}
-.days span{display:block;font:700 1.8rem/1.1 "JetBrains Mono",monospace}.days small{color:var(--mute);font-size:.74rem}
+.days span{display:block;font:700 1.8rem/1.1 "Questrial Sagar",sans-serif}.days small{color:var(--mute);font-size:.74rem}
 .ok .days span{color:var(--ok)}.soon .days span{color:var(--soon)}.late .days span{color:var(--late)}
 .track{grid-column:1/3;height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
 .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--soon),var(--late));background-size:var(--bs,300%) 100%;transition:width .8s cubic-bezier(.2,.8,.2,1)}
@@ -78,7 +79,7 @@ pre.pay{white-space:pre-wrap;background:var(--card);border:1px solid var(--line)
 .hdr-r{display:flex;gap:8px;align-items:center}.btn.ic{padding:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card)}
 [hidden]{display:none!important}
 .hdr-r{position:relative}.btn.ic{position:relative}
-.badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:99px;background:var(--late);color:#fff;font:700 .7rem "JetBrains Mono",monospace;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 10px var(--late)}
+.badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:99px;background:var(--late);color:#fff;font:700 .7rem "Questrial Sagar",sans-serif;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 10px var(--late)}
 .menu{position:absolute;right:0;top:50px;width:min(92vw,340px);max-height:70vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);z-index:20}
 .mh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .mi{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer;text-align:left}
